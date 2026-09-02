@@ -4,10 +4,24 @@ import { Linking, StatusBar, StyleSheet, View } from "react-native";
 import { WebView } from "react-native-webview";
 
 const WEBSITE_URL = "https://quarande.es";
+const ENTRY_URL = `${WEBSITE_URL}/app-entry`;
+
+// Only these slugs (and user-panel subroutes) may ever be loaded in the WebView.
+function isAllowedPath(pathname: string) {
+  return (
+    pathname === "/app-entry" ||
+    pathname === "/user-panel" ||
+    pathname.startsWith("/user-panel/")
+  );
+}
+
+function isAllowedHost(hostname: string) {
+  return hostname === "quarande.es" || hostname === "www.quarande.es";
+}
 
 function getWebsiteUrl(incomingUrl: string | null) {
   if (!incomingUrl) {
-    return WEBSITE_URL;
+    return ENTRY_URL;
   }
 
   try {
@@ -15,7 +29,8 @@ function getWebsiteUrl(incomingUrl: string | null) {
 
     if (
       url.protocol === "https:" &&
-      (url.hostname === "quarande.es" || url.hostname === "www.quarande.es")
+      isAllowedHost(url.hostname) &&
+      isAllowedPath(url.pathname)
     ) {
       return url.toString();
     }
@@ -24,13 +39,16 @@ function getWebsiteUrl(incomingUrl: string | null) {
       const path = [url.hostname, url.pathname]
         .filter(Boolean)
         .join("/")
-        .replace(/\/{2,}/g, "/");
+        .replace(/\/{2,}/g, "/")
+        .replace(/^\//, "");
 
-      return `${WEBSITE_URL}/${path.replace(/^\//, "")}${url.search}${url.hash}`;
+      if (isAllowedPath(`/${path}`)) {
+        return `${WEBSITE_URL}/${path}${url.search}${url.hash}`;
+      }
     }
   } catch {}
 
-  return WEBSITE_URL;
+  return ENTRY_URL;
 }
 
 export default function App() {
@@ -73,7 +91,18 @@ export default function App() {
             Linking.openURL(url).catch(() => {});
             return false;
           }
-          return true;
+
+          try {
+            const parsed = new URL(url);
+            if (parsed.protocol === "about:") {
+              return true;
+            }
+            return (
+              isAllowedHost(parsed.hostname) && isAllowedPath(parsed.pathname)
+            );
+          } catch {
+            return false;
+          }
         }}
       />
     </View>

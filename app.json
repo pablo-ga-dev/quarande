@@ -30,7 +30,12 @@
         "monochromeImage": "./assets/monochrome-icon.png",
         "backgroundColor": "#0e7bf6"
       },
-      "permissions": ["CAMERA"],
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO"
+      ],
       "intentFilters": [
         {
           "action": "VIEW",
