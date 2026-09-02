@@ -1,0 +1,16 @@
+node_modules
+.git
+*.log
+*.zip
+*.tar.gz
+*.DS_Store
+android/app/build
+ios/build
+web-build
+.expo
+dist
+build
+.env
+/android
+/android/.gradle
+/ios

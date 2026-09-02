@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "Quarande",
+    "slug": "Quarande",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "description": "Quarande es una herramienta que ofrece un servicio jurídico laboral rápido a nivel personal las 24 horas del día, a través de sus abogados laboralistas que responden a la inmediatez, transparencia y seguridad jurídica que todo trabajador/a necesita para defender sus derechos de forma rápida y eficaz ante un despido injusto e injustificado o cualquier otro problema laboral.",
+    "icon": "./assets/icon.png",
+    "scheme": "quarande",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "icon": "./assets/icon.png",
+      "bundleIdentifier": "es.quarande.app",
+      "buildNumber": "1.0.0",
+      "appleTeamId": "V9QQ9P48RM",
+      "associatedDomains": ["applinks:quarande.es"],
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Quarande necesita acceso a la cámara para tomar fotos.",
+        "NSPhotoLibraryUsageDescription": "Quarande necesita acceso a tus fotos para seleccionar imágenes.",
+        "NSPhotoLibraryAddUsageDescription": "Quarande necesita permiso para guardar fotos en tu galería."
+      }
+    },
+    "android": {
+      "package": "es.quarande.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/monochrome-icon.png",
+        "backgroundColor": "#0e7bf6"
+      },
+      "permissions": ["CAMERA"],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "category": ["BROWSABLE", "DEFAULT"],
+          "data": [
+            {
+              "scheme": "https",
+              "host": "quarande.es",
+              "pathPrefix": "/"
+            }
+          ]
+        }
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 280,
+          "resizeMode": "contain",
+          "backgroundColor": "#0e7bf6",
+          "dark": {
+            "image": "./assets/splash.png",
+            "backgroundColor": "#0e7bf6"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "481a304a-5252-48c9-b915-512a3eea3233"
+      }
+    },
+    "owner": "pablobenowudev"
+  }
+}
