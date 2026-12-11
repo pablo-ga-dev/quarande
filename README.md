@@ -4,7 +4,7 @@ Aplicacion Expo que muestra `https://quarande.es` mediante una WebView nativa.
 
 ## Requisitos
 
-- Node.js 24 o una version LTS compatible con Expo SDK 57.
+- Node.js 24 o una version LTS compatible con Expo SDK 58.
 - Una cuenta de Expo para compilaciones con EAS.
 
 ## Instalacion

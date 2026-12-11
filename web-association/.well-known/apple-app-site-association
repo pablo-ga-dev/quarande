@@ -5,7 +5,10 @@
       {
         "appID": "V9QQ9P48RM.es.quarande.app",
         "paths": [
-          "*"
+          "/app-entry",
+          "/app-entry/*",
+          "/user-panel",
+          "/user-panel/*"
         ]
       }
     ]

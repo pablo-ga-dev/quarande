@@ -14,12 +14,15 @@
       "bundleIdentifier": "es.quarande.app",
       "buildNumber": "1.0.0",
       "appleTeamId": "V9QQ9P48RM",
-      "associatedDomains": ["applinks:quarande.es"],
+      "associatedDomains": [
+        "applinks:quarande.es"
+      ],
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "Quarande necesita acceso a la cámara para tomar fotos.",
-        "NSPhotoLibraryUsageDescription": "Quarande necesita acceso a tus fotos para seleccionar imágenes.",
-        "NSPhotoLibraryAddUsageDescription": "Quarande necesita permiso para guardar fotos en tu galería."
+        "NSCameraUsageDescription": "Quarande necesita acceso a la cámara para que puedas fotografiar y adjuntar documentos a tu consulta.",
+        "NSMicrophoneUsageDescription": "Quarande necesita acceso al micrófono si grabas un vídeo para adjuntarlo a tu consulta.",
+        "NSPhotoLibraryUsageDescription": "Quarande necesita acceso a tus fotos para que puedas adjuntar imágenes y documentos a tu consulta.",
+        "NSPhotoLibraryAddUsageDescription": "Quarande necesita permiso para guardar en tu galería los documentos que descargues."
       }
     },
     "android": {
@@ -31,24 +34,38 @@
         "backgroundColor": "#0e7bf6"
       },
       "permissions": [
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "READ_MEDIA_IMAGES",
-        "READ_MEDIA_VIDEO"
+        "CAMERA"
       ],
       "intentFilters": [
         {
           "action": "VIEW",
           "autoVerify": true,
-          "category": ["BROWSABLE", "DEFAULT"],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ],
           "data": [
             {
               "scheme": "https",
               "host": "quarande.es",
-              "pathPrefix": "/"
+              "pathPrefix": "/app-entry"
+            },
+            {
+              "scheme": "https",
+              "host": "quarande.es",
+              "pathPrefix": "/user-panel"
             }
           ]
         }
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ]
     },
     "web": {
