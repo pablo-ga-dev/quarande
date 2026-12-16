@@ -2,7 +2,7 @@
   "expo": {
     "name": "Quarande",
     "slug": "Quarande",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "description": "Quarande es una herramienta que ofrece un servicio jurídico laboral rápido a nivel personal las 24 horas del día, a través de sus abogados laboralistas que responden a la inmediatez, transparencia y seguridad jurídica que todo trabajador/a necesita para defender sus derechos de forma rápida y eficaz ante un despido injusto e injustificado o cualquier otro problema laboral.",
     "icon": "./assets/icon.png",
@@ -12,7 +12,6 @@
       "supportsTablet": true,
       "icon": "./assets/icon.png",
       "bundleIdentifier": "es.quarande.app",
-      "buildNumber": "1.0.0",
       "appleTeamId": "V9QQ9P48RM",
       "associatedDomains": [
         "applinks:quarande.es"
